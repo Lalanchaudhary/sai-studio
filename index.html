@@ -529,6 +529,19 @@ footer .logo { margin-bottom: 12px; }
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- Google Ads Tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18629470677"></script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+
+function gtag() {
+    dataLayer.push(arguments);
+}
+
+gtag('js', new Date());
+gtag('config', 'AW-18629470677');
+</script>
 </head>
 
 <body>
@@ -566,12 +579,24 @@ footer .logo { margin-bottom: 12px; }
       </p>
 
       <div class="hero-buttons">
-        <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Sai%20Studio%2C%20I%20want%20to%20know%20more."
-           class="btn btn-green" target="_blank" rel="noopener">
+        <a href="https://wa.me/917856909079?text=I%20WANT%20ID%20HERE.."
+           class="btn btn-green" target="_blank" rel="noopener" onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18629470677/eydUCL-opModENXTnLNF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">
           ☎ Chat on WhatsApp
         </a>
 
-        <a href="#offer" class="btn btn-yellow">
+        <a href="#offer" class="btn btn-yellow" href="https://wa.me/917856909079?text=I%20WANT%20ID%20HERE.." onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18629470677/eydUCL-opModENXTnLNF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">
           ✦ Claim Your Offer
         </a>
       </div>
