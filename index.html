@@ -1,536 +1,444 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAI STUDIO | Premium Experience</title>
-<meta name="description" content="Welcome to Sai Studio. Discover premium services, exclusive offers and book your appointment today.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --black: #101010;
-  --dark: #171717;
-  --gold: #d6ae62;
-  --yellow: #f5c542;
-  --white: #ffffff;
-  --gray: #a5a5a5;
-  --green: #16a34a;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--black);
-  color: white;
-  overflow-x: hidden;
-}
-
-a { text-decoration: none; color: inherit; }
-
-.container {
-  width: 90%;
-  max-width: 1200px;
-  margin: auto;
-}
-
-/* NAVBAR */
-
-header {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 1000;
-  background: rgba(16,16,16,.94);
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  backdrop-filter: blur(15px);
-}
-
-.navbar {
-  height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  color: var(--gold);
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.logo span { color: white; }
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 14px;
-  color: #ddd;
-  transition: .3s;
-}
-
-.nav-links a:hover { color: var(--gold); }
-
-.nav-cta {
-  background: var(--gold);
-  color: #111 !important;
-  padding: 12px 22px;
-  border-radius: 5px;
-  font-weight: 800;
-}
-
-.menu-btn {
-  display: none;
-  font-size: 27px;
-  color: white;
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 760px;
-  height: 100vh;
-  max-height: 900px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  background: linear-gradient(135deg, #101010, #202020, #101010);
-}
-
-.hero-content {
-  max-width: 750px;
-  padding-top: 80px;
-  position: relative;
-}
-
-.tag {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 12px;
-  font-weight: 800;
-  margin-bottom: 24px;
-  display: inline-block;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px, 7vw, 88px);
-  line-height: 1.08;
-  margin-bottom: 25px;
-}
-
-.hero h1 span { color: var(--gold); }
-
-.hero p {
-  font-size: 17px;
-  color: #ccc;
-  line-height: 1.8;
-  max-width: 550px;
-  margin-bottom: 35px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  padding: 17px 27px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  transition: .3s;
-  border: 0;
-  cursor: pointer;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(0,0,0,.3);
-}
-
-.btn-green {
-  background: var(--green);
-  color: white;
-}
-
-.btn-yellow {
-  background: var(--yellow);
-  color: #111;
-}
-
-.hero-bottom {
-  position: absolute;
-  bottom: 30px;
-  left: 5%;
-  color: #aaa;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-/* COMMON */
-
-section { padding: 100px 0; }
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 55px;
-}
-
-.section-heading span {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 4vw, 48px);
-  margin-top: 14px;
-}
-
-.section-heading p {
-  color: var(--gray);
-  margin-top: 15px;
-  line-height: 1.7;
-}
-
-/* SERVICES */
-
-.services { background: #171717; }
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 25px;
-}
-
-.service-card {
-  background: #202020;
-  border: 1px solid #333;
-  padding: 38px 28px;
-  border-radius: 10px;
-  transition: .3s;
-}
-
-.service-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--gold);
-}
-
-.service-icon {
-  font-size: 36px;
-  margin-bottom: 22px;
-}
-
-.service-card h3 {
-  font-size: 21px;
-  margin-bottom: 13px;
-}
-
-.service-card p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* ABOUT */
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
-}
-
-.about-img img {
-  width: 100%;
-  height: 470px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.about-text h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 44px;
-  margin: 17px 0;
-}
-
-.about-text p {
-  color: #aaa;
-  line-height: 1.9;
-  margin-bottom: 20px;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.feature {
-  color: var(--gold);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-/* GALLERY */
-
-.gallery { background: #171717; }
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-}
-
-.gallery-grid img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  border-radius: 8px;
-  transition: .4s;
-}
-
-.gallery-grid img:hover { transform: scale(1.025); }
-
-/* OFFER */
-
-.offer {
-  text-align: center;
-  background:
-    linear-gradient(rgba(0,0,0,.84),rgba(0,0,0,.88)),
-    url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=85') center/cover;
-}
-
-.offer-box {
-  max-width: 700px;
-  margin: auto;
-  padding: 55px 25px;
-  border: 1px solid rgba(214,174,98,.45);
-  border-radius: 12px;
-  background: rgba(15,15,15,.5);
-}
-
-.offer h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px,6vw,65px);
-  margin: 20px 0;
-}
-
-.offer h2 span { color: var(--yellow); }
-
-.offer p {
-  color: #ccc;
-  line-height: 1.8;
-  margin-bottom: 28px;
-}
-
-/* TESTIMONIALS */
-
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
-}
-
-.review {
-  background: #202020;
-  border: 1px solid #333;
-  padding: 30px;
-  border-radius: 10px;
-}
-
-.stars { color: var(--yellow); margin-bottom: 15px; }
-
-.review p {
-  color: #bbb;
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-.review h4 {
-  margin-top: 20px;
-  color: var(--gold);
-}
-
-/* CONTACT */
-
-.contact { background: #171717; }
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-}
-
-.contact-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  margin-bottom: 20px;
-}
-
-.contact-info p {
-  color: #aaa;
-  line-height: 2.2;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 16px;
-  border-radius: 5px;
-  border: 1px solid #444;
-  background: #222;
-  color: white;
-  font: inherit;
-  outline: none;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus { border-color: var(--gold); }
-
-.contact-form textarea {
-  resize: vertical;
-  min-height: 120px;
-}
-
-/* FOOTER */
-
-footer {
-  padding: 35px 0;
-  text-align: center;
-  background: #0a0a0a;
-  color: #888;
-  font-size: 13px;
-}
-
-footer .logo { margin-bottom: 12px; }
-
-/* FLOATING WHATSAPP */
-
-.whatsapp-float {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: #16a34a;
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  z-index: 1000;
-  box-shadow: 0 5px 25px #0008;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-  .nav-links {
-    position: absolute;
-    top: 78px;
-    left: 0;
-    width: 100%;
-    background: #111;
-    flex-direction: column;
-    padding: 30px;
-    gap: 25px;
-    display: none;
-  }
-
-  .nav-links.active { display: flex; }
-  .menu-btn { display: block; }
-
-  .service-grid,.review-grid { grid-template-columns: 1fr 1fr; }
-  .about-grid,.contact-grid { grid-template-columns: 1fr; }
-  .about-img img { height: 350px; }
-}
-
-@media(max-width:550px) {
-  section { padding: 75px 0; }
-  .hero { min-height: 700px; }
-  .hero p { font-size: 15px; }
-  .hero-buttons { flex-direction: column; align-items: stretch; }
-  .hero-buttons .btn { width: 100%; }
-  .service-grid,.review-grid,.gallery-grid { grid-template-columns: 1fr; }
-  .gallery-grid img { height: 260px; }
-  .features { grid-template-columns: 1fr; }
-  .about-text h2 { font-size: 36px; }
-  .hero-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.hero-buttons {
-  order: 1;
-  width: 100%;
-  margin-bottom: 30px;
-}
-
-.hero-content .tag {
-  order: 2;
-}
-
-.hero-content h1 {
-  order: 3;
-}
-
-.hero-content p {
-  order: 4;
-}
-
-.hero-buttons {
-  flex-direction: column;
-}
-
-.hero-buttons .btn {
-  width: 100%;
-}
-}
-</style>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5XDRNHSW"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SAI Studio — Professional Photography, Videography, and Creative Studio Services. Book your session directly on WhatsApp." />
+  <title>SAI Studio | Photography, Videography & Creative Production</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181d;
+      --surface-light: #22222a;
+      --gold: #d4af37;
+      --gold-hover: #e6c555;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --border: #2e2e38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 15, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .brand span {
+      color: var(--text);
+      font-weight: 300;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .btn-wa-sm {
+      background: var(--whatsapp);
+      color: #0b1f12;
+      font-weight: 700;
+      padding: 0.55rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-wa-sm:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-light);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 2.25rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--whatsapp);
+      color: #0b1f12;
+      font-weight: 700;
+      padding: 0.95rem 1.9rem;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.95rem 1.9rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: var(--surface);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      color: var(--gold);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--whatsapp);
+    }
+
+    /* About / Trust */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat {
+      background: var(--surface-light);
+      padding: 1.25rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--gold);
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Contact Info */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .contact-item h4 {
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-item p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #0b0b0d;
+      padding: 2.5rem 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: underline;
+    }
+
+    .footer-links button:hover {
+      color: var(--text);
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--whatsapp);
+      color: #0b1f12;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      z-index: 999;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .floating-wa:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-3px);
+    }
+
+    /* Modal for Privacy & Terms */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal h3 {
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .modal p, .modal li {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal ul {
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        display: none;
+      }
+      .floating-wa span {
+        display: none;
+      }
+      .floating-wa {
+        padding: 14px;
+      }
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J6PD3CJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
 <!-- Google Ads Tracking -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18633195427"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18642200530"></script>
 
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -540,311 +448,214 @@ function gtag() {
 }
 
 gtag('js', new Date());
-gtag('config', 'AW-18633195427');
+gtag('config', 'AW-18642200530');
 </script>
 </head>
-
 <body>
 
-<header>
-  <div class="container navbar">
-    <a href="#" class="logo">SAI <span>STUDIO</span></a>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="#offer" class="nav-cta">Claim Offer</a></li>
-    </ul>
-  </div>
-</header>
-
-<!-- HERO SECTION -->
-
-<section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-
-      <span class="tag">WELCOME TO SAI STUDIO</span>
-
-      <h1>Experience BEST SERVICES OF<span> SAI STUDIO</span></h1>
-
-      <p>
-        Discover premium services, exceptional quality and a
-        personalized experience. Your satisfaction is our priority.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="https://wa.me/917856909079?text=I%20WANT%20TO%20KNOW%20MORE.."
-           class="btn btn-green" target="_blank" rel="noopener" onclick="if (typeof gtag === 'function') {
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">SAI <span>STUDIO</span></a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn-wa-sm" href="https://wa.me/917856909079?text=Hello%20SAI%20Studio%20Give%20new%20ID" target="_blank" rel="noopener"
+      onclick="if (typeof gtag === 'function') {
         gtag('event', 'conversion', {
-            'send_to': 'AW-18633195427/Jky5CPSt2MsdEKP__7RF',
+            'send_to': 'AW-18642200530/tBwkCKaei88dENLPpblF',
             'value': 1.0,
             'currency': 'INR'
         });
     }">
-          ☎ Chat on WhatsApp
-        </a>
-
-        <a href="#offer" class="btn btn-yellow" href="https://wa.me/917856909079?text=I%20WANT%20TO%20KNOW%20MORE.." onclick="if (typeof gtag === 'function') {
-        gtag('event', 'conversion', {
-            'send_to': 'AW-18633195427/Jky5CPSt2MsdEKP__7RF',
-            'value': 1.0,
-            'currency': 'INR'
-        });
-    }">
-          ✦ Claim Your Offer
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="hero-bottom">QUALITY · STYLE · EXPERIENCE</div>
-</section>
-
-<!-- SERVICES -->
-
-<section class="services" id="services">
-  <div class="container">
-
-    <div class="section-heading">
-      <span>WHAT WE OFFER</span>
-      <h2>Our Premium Services</h2>
-      <p>Quality services designed around your needs.</p>
-    </div>
-
-    <div class="service-grid">
-
-      <div class="service-card">
-        <div class="service-icon">✦</div>
-        <h3>Premium Experience</h3>
-        <p>Enjoy professional service with attention to every detail.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">♛</div>
-        <h3>Expert Professionals</h3>
-        <p>Our experienced team is committed to delivering quality.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">★</div>
-        <h3>Affordable Pricing</h3>
-        <p>Premium quality and excellent value for your money.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-
-<section id="about">
-  <div class="container about-grid">
-
-    <div class="about-img">
-      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Sai Studio experience">
-    </div>
-
-    <div class="about-text">
-      <span class="tag">ABOUT SAI STUDIO</span>
-      <h2>Where Quality Meets Excellence</h2>
-
-      <p>
-        At Sai Studio, we believe every customer deserves an
-        exceptional experience. Our focus is on quality,
-        professionalism and customer satisfaction.
-      </p>
-
-      <div class="features">
-        <div class="feature">✓ Premium Quality</div>
-        <div class="feature">✓ Expert Team</div>
-        <div class="feature">✓ Customer First</div>
-        <div class="feature">✓ Great Value</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- GALLERY -->
-
-<section class="gallery" id="gallery">
-  <div class="container">
-
-    <div class="section-heading">
-      <span>OUR COLLECTION</span>
-      <h2>Explore Our Gallery</h2>
-      <p>A glimpse of our quality and creativity.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85" alt="Studio gallery 1">
-      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85" alt="Studio gallery 2">
-      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Studio gallery 3">
-    </div>
-
-  </div>
-</section>
-
-<!-- SPECIAL OFFER -->
-
-<section class="offer" id="offer">
-  <div class="container">
-
-    <div class="offer-box">
-      <span class="tag">LIMITED TIME SPECIAL OFFER</span>
-
-      <h2>Get <span>15% OFF</span></h2>
-
-      <p>
-        Enjoy an exclusive 15% discount on your first booking
-        with Sai Studio. Don't miss this special opportunity!
-      </p>
-
-      <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Sai%20Studio%2C%20I%20want%20to%20claim%20my%2015%25%20first%20booking%20offer."
-         target="_blank" rel="noopener" class="btn btn-yellow">
-        CLAIM YOUR OFFER →
+        WhatsApp Us
       </a>
     </div>
+  </header>
 
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-
-<section>
-  <div class="container">
-
-    <div class="section-heading">
-      <span>TESTIMONIALS</span>
-      <h2>What Our Customers Say</h2>
-      <p>Customer satisfaction is what inspires us.</p>
+  <!-- Hero Section -->
+  <main>
+    <div class="hero">
+      <div class="badge">Creative Photography & Production</div>
+      <h1>Timeless Visuals Crafted by <span>SAI Studio</span></h1>
+      <p>
+        From weddings and editorial portraits to commercial brand shoots and cinematic films, we deliver crisp, high-resolution storytelling tailored to your vision. Transparent pricing, fast delivery, and direct booking via WhatsApp.
+      </p>
+      <div class="cta-group">
+        <a class="btn-whatsapp" href="https://wa.me/917856909079?text=Hello%20SAI%20Studio%20Give%20new%20ID" target="_blank" rel="noopener"
+          onclick="if (typeof gtag === 'function') {
+            gtag('event', 'conversion', {
+                'send_to': 'AW-18642200530/tBwkCKaei88dENLPpblF',
+                'value': 1.0,
+                'currency': 'INR'
+            });
+        }">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.38a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7c0 5.45-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          Chat on WhatsApp
+        </a>
+        <a class="btn-outline" href="#services">View Services</a>
+      </div>
     </div>
 
-    <div class="review-grid">
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>"Amazing experience! Professional service and great quality."</p>
-        <h4>Happy Customer</h4>
+    <!-- Services -->
+    <section id="services">
+      <div class="section-title">
+        <h2>Our Studio Services</h2>
+        <p>Clear deliverables and custom packages tailored to your project.</p>
       </div>
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>"Very impressive service. Definitely recommend Sai Studio."</p>
-        <h4>Happy Customer</h4>
+      <div class="grid">
+        <div class="card">
+          <h3>Wedding & Events</h3>
+          <p>Candid photography, traditional coverage, and cinematic highlight films captured with professional lighting and audio gear.</p>
+          <a class="card-link" href="https://wa.me/917856909079?text=Hi%20SAI%20Studio,%20please%20share%20Wedding%20%26%20Event%20packages." target="_blank" rel="noopener">Get Quote on WhatsApp →</a>
+        </div>
+        <div class="card">
+          <h3>Portrait & Fashion</h3>
+          <p>Controlled indoor studio lighting, creative backdrops, and natural retouching for portfolios, brands, and personal shoots.</p>
+          <a class="card-link" href="https://wa.me/917856909079?text=Hi%20SAI%20Studio,%20please%20share%20Portrait%20%26%20Fashion%20shoot%20rates." target="_blank" rel="noopener">Get Quote on WhatsApp →</a>
+        </div>
+        <div class="card">
+          <h3>Product & Commercial</h3>
+          <p>High-resolution e-commerce photography, catalog images, and short promotional reels designed for online stores and ads.</p>
+          <a class="card-link" href="https://wa.me/917856909079?text=Hi%20SAI%20Studio,%20I%20need%20Product%20or%20Commercial%20shoot%20details." target="_blank" rel="noopener">Get Quote on WhatsApp →</a>
+        </div>
       </div>
+    </section>
 
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>"Excellent experience and friendly staff. Loved the service!"</p>
-        <h4>Happy Customer</h4>
+    <!-- About -->
+    <section id="about">
+      <div class="about-box">
+        <div>
+          <h2 style="margin-bottom: 1rem;">About SAI Studio</h2>
+          <p style="color: var(--muted); margin-bottom: 1rem;">
+            SAI Studio is an independent creative studio dedicated to delivering authentic, high-quality visual content. Every booking includes a clear written scope, agreed turnaround timeline, and dedicated editing support.
+          </p>
+          <p style="color: var(--muted);">
+            We operate strictly by appointment to ensure every client receives focused attention and consistent studio quality.
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Original Work</span>
+          </div>
+          <div class="stat">
+            <strong>4K / RAW</strong>
+            <span>High-Res Delivery</span>
+          </div>
+          <div class="stat">
+            <strong>Clear</strong>
+            <span>Upfront Quotes</span>
+          </div>
+          <div class="stat">
+            <strong>Fast</strong>
+            <span>WhatsApp Support</span>
+          </div>
+        </div>
       </div>
+    </section>
 
+    <!-- Contact Section (Essential for Google Ads Transparency) -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact & Studio Details</h2>
+        <p>Reach us directly during business hours or send a message on WhatsApp anytime.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h4>Studio Address</h4>
+          <p>Replace with your Street Address, Area, City, State, PIN Code, India</p>
+        </div>
+        <div class="contact-item">
+          <h4>Phone & WhatsApp</h4>
+          <p>+91 7856909079<br />(Direct call & WhatsApp)</p>
+        </div>
+        <div class="contact-item">
+          <h4>Email</h4>
+          <p>contact@SAI-studio.shop</p>
+        </div>
+        <div class="contact-item">
+          <h4>Business Hours</h4>
+          <p>Mon – Sat: 10:00 AM – 7:00 PM<br />Sunday: By Appointment</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Mandatory Policy Links -->
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 SAI Studio. All rights reserved.</div>
+      <div class="footer-links">
+        <button type="button" onclick="openModal('privacy')">Privacy Policy</button>
+        <button type="button" onclick="openModal('terms')">Terms & Conditions</button>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="floating-wa" href="https://wa.me/917856909079?text=Hello%20SAI%20Studio%20Give%20new%20ID" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+  onclick="if (typeof gtag === 'function') {
+            gtag('event', 'conversion', {
+                'send_to': 'AW-18642200530/tBwkCKaei88dENLPpblF',
+                'value': 1.0,
+                'currency': 'INR'
+            });
+        }"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.38a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7c0 5.45-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacy" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'privacy')">
+    <div class="modal">
+      <button class="close-btn" type="button" onclick="closeModal('privacy')">Close</button>
+      <h3>Privacy Policy</h3>
+      <p><strong>Effective Date:</strong> December 2026</p>
+      <p>SAI Studio respects your privacy. This policy explains how we handle information when you visit our website or contact us via WhatsApp, phone, or email.</p>
+      <ul>
+        <li><strong>Information Collected:</strong> We only receive contact details you voluntarily share when messaging us on WhatsApp, calling, or emailing (such as your name, phone number, and project details).</li>
+        <li><strong>How We Use It:</strong> To respond to inquiries, provide quotes, schedule sessions, and deliver requested creative services.</li>
+        <li><strong>Data Sharing:</strong> We do not sell, rent, or trade your personal information to third parties.</li>
+        <li><strong>Contact:</strong> For privacy requests, email contact@SAI-studio.shop.</li>
+      </ul>
     </div>
   </div>
-</section>
 
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-  <div class="container">
-
-    <div class="section-heading">
-      <span>GET IN TOUCH</span>
-      <h2>Let's Connect With Us</h2>
-      <p>Have questions? We are just one message away.</p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-info">
-        <h3>SAI STUDIO</h3>
-        <p>
-          📍 Your Business Address<br>
-          📞 +91 XXXXXXXXXX<br>
-          ✉ contact@saistudio.com<br>
-          🕒 Monday - Sunday: 10 AM - 8 PM
-        </p>
-      </div>
-
-      <form class="contact-form" id="contactForm">
-        <input type="text" id="name" placeholder="Your Name" required>
-        <input type="tel" id="phone" placeholder="Your Phone Number" required>
-        <textarea id="message" placeholder="Your Message" required></textarea>
-        <button class="btn btn-yellow" type="submit">Send Message →</button>
-      </form>
-
+  <!-- Terms & Conditions Modal -->
+  <div id="terms" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'terms')">
+    <div class="modal">
+      <button class="close-btn" type="button" onclick="closeModal('terms')">Close</button>
+      <h3>Terms & Conditions</h3>
+      <p>By booking services with SAI Studio, you agree to the following general terms:</p>
+      <ul>
+        <li><strong>Bookings & Quotes:</strong> All project pricing, deliverables, and timelines are confirmed in writing before the shoot date.</li>
+        <li><strong>Rescheduling:</strong> Please notify us at least 48 hours in advance via WhatsApp or phone to reschedule a confirmed session.</li>
+        <li><strong>Deliverables:</strong> Final edited photos or videos are delivered within the mutually agreed timeframe after the shoot.</li>
+      </ul>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
-
-<footer>
-  <div class="container">
-    <div class="logo">SAI <span>STUDIO</span></div>
-    <p>Premium Experience. Exceptional Quality.</p>
-    <p style="margin-top:18px;">© <span id="year"></span> Sai Studio. All Rights Reserved.</p>
-  </div>
-</footer>
-
-<!-- FLOATING WHATSAPP -->
-
-<a class="whatsapp-float"
-   href="https://wa.me/91XXXXXXXXXX?text=Hello%20Sai%20Studio"
-   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  ☎
-</a>
-
-<script>
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("active");
-  menuBtn.setAttribute("aria-expanded", isOpen);
-  menuBtn.textContent = isOpen ? "✕" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.textContent = "☰";
-  });
-});
-
-document.getElementById("contactForm").addEventListener("submit", e => {
-  e.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const message = document.getElementById("message").value.trim();
-
-  const text = `Hello Sai Studio!
-
-Name: ${name}
-Phone: ${phone}
-Message: ${message}`;
-
-  window.open(
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
-    "_blank",
-    "noopener"
-  );
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+  </script>
 </body>
 </html>
